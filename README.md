@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kulturah Audio - PDF to Audio Lesson Generator
+
+A Next.js application that converts PDF files into audio lessons using AI-generated scripts and ElevenLabs text-to-speech.
+
+## Features
+
+- Upload PDF files and automatically extract text
+- Generate multiple ~5-minute lesson scripts using Claude Sonnet 4.5 via Vercel AI Gateway
+- Convert scripts to MP3 audio using ElevenLabs with your cloned voice
+- Parallel audio generation with download links available as soon as each file is ready
+- Built with Workflow DevKit for durable, reliable orchestration
 
 ## Getting Started
 
-First, run the development server:
+First, install dependencies:
+
+```bash
+npm install
+```
+
+Set up your environment variables by creating a `.env.local` file (see `.env.example` for reference):
+
+```bash
+# ElevenLabs API
+ELEVENLABS_API_KEY=your_api_key_here
+ELEVENLABS_VOICE_ID=your_cloned_voice_id_here
+
+# Vercel Blob Storage
+BLOB_READ_WRITE_TOKEN=your_blob_token_here
+
+# Vercel KV (provided automatically when using Vercel KV integration)
+KV_URL=your_kv_url_here
+KV_REST_API_URL=your_kv_rest_url_here
+KV_REST_API_TOKEN=your_kv_rest_token_here
+KV_REST_API_READ_ONLY_TOKEN=your_kv_readonly_token_here
+
+# Vercel AI Gateway (if using)
+# Configure according to Vercel AI Gateway setup
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Next.js 16** - React framework
+- **Workflow DevKit** - Durable workflow orchestration
+- **AI SDK** - AI model integration via Vercel AI Gateway
+- **Claude Sonnet 4.5** - Script generation
+- **ElevenLabs** - Text-to-speech with cloned voice
+- **Vercel Blob** - File storage
+- **Vercel KV** - Job state management
+- **shadcn/ui** - UI components
+- **AI Elements** - AI-focused UI components
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Workflow DevKit](https://useworkflow.dev/)
+- [Vercel AI SDK](https://sdk.vercel.ai/)
+- [ElevenLabs API](https://elevenlabs.io/docs)
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Make sure to configure all environment variables in your Vercel project settings.
